@@ -59,6 +59,10 @@ OKE-managed addons (`addons`) require `cluster_type = "enhanced"`.
 > `node_cycling.enabled = true` (which itself requires `cluster_type = "enhanced"`) to
 > actually replace nodes; self-managed pools have no automated rolling-upgrade path at
 > all. See [docs/upgrades.md](docs/upgrades.md) for the full, live-verified behavior.
+>
+> Provider versions 9.12.0 to 9.15.x never cycle managed nodes, even with
+> `node_cycling.enabled = true`; use 9.16.0 or later. See
+> [docs/upgrades.md](docs/upgrades.md#provider-9120-to-915x-do-not-cycle-nodes).
 
 > **Destroying a cluster created with an older version of this module:** run one
 > `terraform apply` with this version first. Older versions let Terraform delete the
