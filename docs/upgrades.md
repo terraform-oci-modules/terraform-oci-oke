@@ -70,6 +70,19 @@ fire-and-forget background operation from Terraform's point of view.
 (`oci_containerengine_node_pool.autoscaled` in `modules/node-pool/main.tf`), so
 everything above applies to them too.
 
+### Provider 9.12.0 to 9.15.x do not cycle nodes
+
+`oracle/oci` 9.12.0 (2026-11-04) changed the node pool resource to send
+`node_pool_cycling_details` only when that block itself changes. A
+`kubernetes_version` or image change with `node_cycling.enabled = true` then updates
+the pool template but no longer replaces the nodes
+([oracle/terraform-provider-oci#2677](https://github.com/oracle/terraform-provider-oci/issues/2677)).
+9.16.0 (2026-12-09) reverts the change. This module allows any provider from 8.21.0,
+so a lock file pinned to 9.12.0, 9.12.1, 9.13.0, 9.14.0 or 9.15.0 is affected: run
+`terraform init -upgrade` (or pin `>= 9.16.0` in your root module) before an upgrade
+that relies on cycling. Only managed node pools are affected; virtual node pools use a
+different resource.
+
 ### Turning cycling off again
 
 Set `enabled = false`; do not just remove `node_cycling`. The provider treats a missing
