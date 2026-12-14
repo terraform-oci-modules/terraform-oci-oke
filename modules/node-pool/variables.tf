@@ -45,7 +45,7 @@ variable "apiserver_private_host" {
 }
 
 variable "kubeproxy_mode" {
-  description = "kube-proxy mode (iptables or ipvs) injected into node_metadata."
+  description = "kube-proxy mode (iptables, ipvs or nftables) injected into node_metadata."
   type        = string
   default     = "iptables"
 }

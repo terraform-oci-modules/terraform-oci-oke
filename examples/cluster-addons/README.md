@@ -9,7 +9,7 @@ Turn an optional add-on **on** by adding its key to `addons`; turn it
 **off** by removing the key. The catalog is Kubernetes-version specific:
 
 ```bash
-oci ce addon-option list --kubernetes-version v1.36.4 --all --query 'data[*].name'
+oci ce addon-option list --kubernetes-version v1.37.1 --all --query 'data[*].name'
 ```
 
 > `ClusterAutoscaler` and `ObservabilityAgent` call OCI APIs and require IAM
