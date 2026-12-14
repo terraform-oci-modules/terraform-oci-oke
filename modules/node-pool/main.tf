@@ -11,6 +11,9 @@ locals {
   is_npn         = var.cni_type == "npn"
   memory_clamped = (var.memory / var.ocpus) > 64 ? var.ocpus * 64 : var.memory
 
+  # Kubernetes minor version (33 for "v1.33.1"), null if it does not parse.
+  kubernetes_minor = try(tonumber(regex("^v?1\\.(\\d+)", lower(var.kubernetes_version))[0]), null)
+
   # ISO 8601 in the canonical form OCI stores it (PT1H, PT5M, PT1M30S, PT45S).
   # Any other spelling of the same duration (e.g. PT60M, PT90S) plans a diff on
   # every run.
@@ -178,6 +181,13 @@ resource "oci_containerengine_node_pool" "managed" {
       condition     = var.node_cycling.enabled != true || lower(var.cluster_type) == "enhanced"
       error_message = "node_cycling requires cluster_type = \"enhanced\" (pool ${var.name})."
     }
+
+    # kube-proxy nftables mode is GA from Kubernetes 1.33; older nodes cannot run it.
+    # An unparseable version is let through (coalesce) rather than blocked.
+    precondition {
+      condition     = var.kubeproxy_mode != "nftables" || coalesce(local.kubernetes_minor, 33) >= 33
+      error_message = "kubeproxy_mode = \"nftables\" needs Kubernetes v1.33 or later, but pool ${var.name} runs ${var.kubernetes_version}."
+    }
   }
 }
 
@@ -329,6 +339,13 @@ resource "oci_containerengine_node_pool" "autoscaled" {
     precondition {
       condition     = var.node_cycling.enabled != true || lower(var.cluster_type) == "enhanced"
       error_message = "node_cycling requires cluster_type = \"enhanced\" (pool ${var.name})."
+    }
+
+    # kube-proxy nftables mode is GA from Kubernetes 1.33; older nodes cannot run it.
+    # An unparseable version is let through (coalesce) rather than blocked.
+    precondition {
+      condition     = var.kubeproxy_mode != "nftables" || coalesce(local.kubernetes_minor, 33) >= 33
+      error_message = "kubeproxy_mode = \"nftables\" needs Kubernetes v1.33 or later, but pool ${var.name} runs ${var.kubernetes_version}."
     }
   }
 }
