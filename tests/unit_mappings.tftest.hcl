@@ -347,3 +347,35 @@ run "cert_manager_installs_before_other_addons" {
     error_message = "the cluster_addons output must include both resources"
   }
 }
+
+# --- kube-proxy mode -----------------------------------------------------------
+
+# command = apply: the node pool output is unknown at plan time under the mock.
+run "kubeproxy_mode_nftables_reaches_node_metadata" {
+  command = apply
+
+  variables {
+    kubernetes_version = "v1.37.1"
+    kubeproxy_mode     = "nftables"
+    node_pools = {
+      app = {
+        shape = "VM.Standard.E4.Flex"
+      }
+    }
+  }
+
+  assert {
+    condition     = output.node_pools["app"].node_metadata["oke-kubeproxy-proxy-mode"] == "nftables"
+    error_message = "kubeproxy_mode = \"nftables\" must reach the node pool's oke-kubeproxy-proxy-mode metadata"
+  }
+}
+
+run "kubeproxy_mode_rejects_unknown_value" {
+  command = plan
+
+  variables {
+    kubeproxy_mode = "userspace"
+  }
+
+  expect_failures = [var.kubeproxy_mode]
+}

@@ -275,13 +275,13 @@ variable "ssh_authorized_keys" {
 }
 
 variable "kubeproxy_mode" {
-  description = "kube-proxy mode for worker nodes: \"iptables\" or \"ipvs\"."
+  description = "kube-proxy mode for worker nodes: \"iptables\", \"ipvs\" or \"nftables\". nftables needs a Kubernetes version and node image that support it (kube-proxy nftables mode is GA from Kubernetes 1.33). Plan fails if any managed or self-managed pool resolves to a version before v1.33."
   type        = string
   default     = "iptables"
 
   validation {
-    condition     = contains(["iptables", "ipvs"], var.kubeproxy_mode)
-    error_message = "kubeproxy_mode must be \"iptables\" or \"ipvs\"."
+    condition     = contains(["iptables", "ipvs", "nftables"], var.kubeproxy_mode)
+    error_message = "kubeproxy_mode must be \"iptables\", \"ipvs\" or \"nftables\"."
   }
 }
 
