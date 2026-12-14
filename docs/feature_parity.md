@@ -64,7 +64,7 @@ design positions.
 | ----------------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------- |
 | `create`                                              | `create`                                                                     |                                             |
 | `name`                                                | `name`                                                                       | the `cluster_name` **output** mirrors EKS's output name |
-| `kubernetes_version`                                  | `kubernetes_version`                                                         | OKE requires a `v` prefix, e.g. `v1.36.4`. Required here; EKS lets AWS pick the latest when null, the OCI provider does not |
+| `kubernetes_version`                                  | `kubernetes_version`                                                         | OKE requires a `v` prefix, e.g. `v1.37.1`. Required here; EKS lets AWS pick the latest when null, the OCI provider does not |
 | `region`                                              | provider `region`                                                            | OCI has no per-resource region argument     |
 | (no equivalent)                                       | `compartment_id`                                                             | OCI's account/region scoping analog, OKE-specific |
 | `tags`                                                | `tags` (freeform) + `defined_tags`                                           | OCI has two tag systems                     |
@@ -80,7 +80,7 @@ design positions.
 | `addons`, `addons_timeouts`                           | `addons` (per-addon `timeouts`)                                              | enhanced clusters only                      |
 | (no equivalent)                                       | `addons_to_remove`                                                           | disables OKE-default add-ons, OKE-specific  |
 | (no equivalent)                                       | `use_signed_images` / `image_signing_keys`                                   | OKE image policy, OKE-specific              |
-| (no equivalent)                                       | `kubeproxy_mode`                                                             | `iptables` or `ipvs`, OKE-specific          |
+| (no equivalent)                                       | `kubeproxy_mode`                                                             | `iptables`/`ipvs`/`nftables`, OKE-specific  |
 | `putin_khuylo`                                        | none                                                                         | not ported                                  |
 | `create_cloudwatch_log_group`                         | `create_control_plane_log_group`                                             |                                             |
 | `enabled_log_types`                                   | `control_plane_enabled_log_categories`                                       | OKE's category set differs from EKS's `api`/`audit`/`authenticator`/`controllerManager`/`scheduler` - no audit or authenticator log type exists on OKE |

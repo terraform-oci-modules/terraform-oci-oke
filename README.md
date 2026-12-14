@@ -17,7 +17,7 @@ module "oke" {
 
   name               = "my-cluster"
   compartment_id     = var.compartment_id
-  kubernetes_version = "v1.36.4"
+  kubernetes_version = "v1.37.1"
   cluster_type       = "basic"
   cni_type           = "flannel"
 
@@ -109,7 +109,7 @@ cannot be turned off: `CoreDNS`, `KubeProxy`, and the CNI (`Flannel` for
 > for your version with:
 >
 > ```bash
-> oci ce addon-option list --kubernetes-version v1.36.4 --all --query 'data[*].name'
+> oci ce addon-option list --kubernetes-version v1.37.1 --all --query 'data[*].name'
 > ```
 
 ### Turning add-ons on/off
@@ -185,7 +185,7 @@ tenancy-level permissions, which is why it is out of scope, see
 
 ## OCI notes
 
-- **Kubernetes version** uses a `v` prefix (e.g. `v1.36.4`); list supported
+- **Kubernetes version** uses a `v` prefix (e.g. `v1.37.1`); list supported
   versions with `oci ce node-pool-options get --node-pool-option-id all`.
 - **Availability domains** are referenced by number (`[1, 2, 3]`) and resolved to
   tenancy-specific AD names by the module.
@@ -321,7 +321,7 @@ See [docs/feature_parity.md](docs/feature_parity.md) for the full mapping and th
 | <a name="input_enable_sensitive_outputs"></a> [enable\_sensitive\_outputs](#input\_enable\_sensitive\_outputs) | Include sensitive detail (kubeconfig, CA cert) in module outputs. | `bool` | `false` | no |
 | <a name="input_image_signing_keys"></a> [image\_signing\_keys](#input\_image\_signing\_keys) | KMS key OCIDs used to verify signed images (required when use\_signed\_images = true). | `list(string)` | `[]` | no |
 | <a name="input_ip_families"></a> [ip\_families](#input\_ip\_families) | Explicit ip\_families list, overriding enable\_ipv6 (e.g. ["IPv4","IPv6"]). | `list(string)` | `[]` | no |
-| <a name="input_kubeproxy_mode"></a> [kubeproxy\_mode](#input\_kubeproxy\_mode) | kube-proxy mode for worker nodes: "iptables" or "ipvs". | `string` | `"iptables"` | no |
+| <a name="input_kubeproxy_mode"></a> [kubeproxy\_mode](#input\_kubeproxy\_mode) | kube-proxy mode for worker nodes: "iptables", "ipvs" or "nftables". nftables needs a Kubernetes version and node image that support it (kube-proxy nftables mode is GA from Kubernetes 1.33). | `string` | `"iptables"` | no |
 | <a name="input_kubernetes_version"></a> [kubernetes\_version](#input\_kubernetes\_version) | Kubernetes version for the cluster, e.g. "v1.30.1". Maps to EKS kubernetes\_version. | `string` | n/a | yes |
 | <a name="input_name"></a> [name](#input\_name) | Name of the OKE cluster. Maps to the EKS name variable (the cluster\_name output mirrors EKS's output name). | `string` | `"oke"` | no |
 | <a name="input_node_pools"></a> [node\_pools](#input\_node\_pools) | Managed node pools keyed by name. Maps to eks\_managed\_node\_groups. | <pre>map(object({<br/>    compartment_id          = optional(string)<br/>    kubernetes_version      = optional(string)<br/>    shape                   = string<br/>    ocpus                   = optional(number, 2)<br/>    memory                  = optional(number, 16)<br/>    size                    = optional(number, 1)<br/>    autoscale               = optional(bool, false)<br/>    image_id                = optional(string)<br/>    boot_volume_size        = optional(number, 50)<br/>    availability_domains    = optional(list(number))<br/>    placement_fds           = optional(list(string))<br/>    subnet_id               = optional(string)<br/>    nsg_ids                 = optional(list(string), [])<br/>    pod_subnet_id           = optional(string)<br/>    pod_nsg_ids             = optional(list(string), [])<br/>    max_pods_per_node       = optional(number, 31)<br/>    node_labels             = optional(map(string), {})<br/>    node_metadata           = optional(map(string), {})<br/>    volume_kms_key_id       = optional(string)<br/>    pv_transit_encryption   = optional(bool, true)<br/>    capacity_reservation_id = optional(string)<br/>    compute_cluster_id      = optional(string)<br/>    host_group_id           = optional(string)<br/>    security_attributes     = optional(map(string))<br/>    preemptible_config = optional(object({<br/>      enable                  = optional(bool, false)<br/>      is_preserve_boot_volume = optional(bool, false)<br/>    }), {})<br/>    eviction_grace_duration = optional(number, 300)<br/>    force_node_delete       = optional(bool, false)<br/>    force_node_action       = optional(bool, false)<br/>    network_launch_type     = optional(string)<br/>    node_cycling = optional(object({<br/>      enabled             = optional(bool)<br/>      maximum_surge       = optional(string, "1")<br/>      maximum_unavailable = optional(string, "1")<br/>      cycle_modes         = optional(list(string), ["BOOT_VOLUME_REPLACE"])<br/>    }), {})<br/>    timeouts = optional(object({<br/>      create = optional(string)<br/>      update = optional(string)<br/>      delete = optional(string, "75m")<br/>    }), {})<br/>    freeform_tags = optional(map(string), {})<br/>    defined_tags  = optional(map(string), {})<br/>  }))</pre> | `{}` | no |
