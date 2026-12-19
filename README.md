@@ -3,14 +3,10 @@
 Terraform module to provision an [Oracle Container Engine for Kubernetes (OKE)](https://docs.oracle.com/en-us/iaas/Content/ContEng/home.htm)
 cluster with managed, virtual (serverless), and self-managed node pools.
 
-This is the OCI counterpart of the
-[`terraform-aws-eks`](https://github.com/terraform-aws-modules/terraform-aws-eks)
-module. It mirrors the EKS scope (cluster + node groups + addons) and maps each
-concept to its idiomatic OKE equivalent. Networking is supplied as input, build
-it with the sibling [`terraform-oci-vcn`](../terraform-oci-vcn) module. See
-[docs/feature_parity.md](docs/feature_parity.md) for the full EKS to OKE mapping
-and the gap analysis (what does not port, what is out of scope, and what is
-still on the backlog).
+Networking is supplied as input: build it with the sibling
+[`terraform-oci-vcn`](https://github.com/terraform-oci-modules/terraform-oci-vcn) module.
+
+Available on the [Terraform Registry](https://registry.terraform.io/modules/terraform-oci-modules/oke/oci) and the [OpenTofu Registry](https://search.opentofu.org/module/terraform-oci-modules/oke/oci). The same `source` works with `terraform init` and `tofu init`.
 
 ## Usage
 
@@ -231,6 +227,15 @@ module can also create its own NSGs:
   API server to specific CIDRs with `control_plane_allowed_cidrs`.
 - Pod-tier rules are added only for `cni_type = "npn"` when a `pod_nsg_ids` value is
   supplied. Add any extra rules through `*_nsg_ingress_rules` / `*_nsg_egress_rules`.
+
+## Coming from AWS
+
+This is the OCI counterpart of the
+[`terraform-aws-eks`](https://github.com/terraform-aws-modules/terraform-aws-eks)
+module. It mirrors the EKS scope (cluster + node groups + addons) and maps each
+concept to its idiomatic OKE equivalent.
+
+See [docs/feature_parity.md](docs/feature_parity.md) for the full mapping and the gap analysis (what does not port, what is out of scope, and what is still on the backlog).
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
