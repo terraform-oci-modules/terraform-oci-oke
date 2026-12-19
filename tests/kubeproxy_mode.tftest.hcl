@@ -110,3 +110,21 @@ run "self_managed_pool_rejects_nftables_before_1_33" {
 
   expect_failures = [oci_core_instance_configuration.this]
 }
+
+run "managed_pool_node_metadata_override_skips_nftables_check" {
+  command = plan
+  module { source = "./modules/node-pool" }
+  variables {
+    cluster_id         = "ocid1.cluster.oc1..aaaaaaaaunit"
+    cni_type           = "flannel"
+    cluster_type       = "enhanced"
+    shape              = "VM.Standard.E4.Flex"
+    kubernetes_version = "v1.30.1"
+    node_metadata      = { "oke-kubeproxy-proxy-mode" = "iptables" }
+  }
+
+  assert {
+    condition     = oci_containerengine_node_pool.managed[0].node_metadata["oke-kubeproxy-proxy-mode"] == "iptables"
+    error_message = "a per-pool node_metadata override must win over the module-wide kubeproxy_mode"
+  }
+}

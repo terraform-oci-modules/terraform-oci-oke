@@ -183,9 +183,10 @@ resource "oci_containerengine_node_pool" "managed" {
     }
 
     # kube-proxy nftables mode is GA from Kubernetes 1.33; older nodes cannot run it.
+    # Checks the resolved metadata so a per-pool node_metadata override wins.
     # An unparseable version is let through (coalesce) rather than blocked.
     precondition {
-      condition     = var.kubeproxy_mode != "nftables" || coalesce(local.kubernetes_minor, 33) >= 33
+      condition     = local.node_metadata["oke-kubeproxy-proxy-mode"] != "nftables" || coalesce(local.kubernetes_minor, 33) >= 33
       error_message = "kubeproxy_mode = \"nftables\" needs Kubernetes v1.33 or later, but pool ${var.name} runs ${var.kubernetes_version}."
     }
   }
@@ -342,9 +343,10 @@ resource "oci_containerengine_node_pool" "autoscaled" {
     }
 
     # kube-proxy nftables mode is GA from Kubernetes 1.33; older nodes cannot run it.
+    # Checks the resolved metadata so a per-pool node_metadata override wins.
     # An unparseable version is let through (coalesce) rather than blocked.
     precondition {
-      condition     = var.kubeproxy_mode != "nftables" || coalesce(local.kubernetes_minor, 33) >= 33
+      condition     = local.node_metadata["oke-kubeproxy-proxy-mode"] != "nftables" || coalesce(local.kubernetes_minor, 33) >= 33
       error_message = "kubeproxy_mode = \"nftables\" needs Kubernetes v1.33 or later, but pool ${var.name} runs ${var.kubernetes_version}."
     }
   }
