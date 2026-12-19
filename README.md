@@ -12,6 +12,8 @@ it with the sibling [`terraform-oci-vcn`](../terraform-oci-vcn) module. See
 and the gap analysis (what does not port, what is out of scope, and what is
 still on the backlog).
 
+Available on the [Terraform Registry](https://registry.terraform.io/modules/terraform-oci-modules/oke/oci) and the [OpenTofu Registry](https://search.opentofu.org/module/terraform-oci-modules/oke/oci). The same `source` works with `terraform init` and `tofu init`.
+
 ## Usage
 
 ```hcl
