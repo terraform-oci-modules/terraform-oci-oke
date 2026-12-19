@@ -80,7 +80,7 @@ design positions.
 | `addons`, `addons_timeouts`                           | `addons` (per-addon `timeouts`)                                              | enhanced clusters only                      |
 | (no equivalent)                                       | `addons_to_remove`                                                           | disables OKE-default add-ons, OKE-specific  |
 | (no equivalent)                                       | `use_signed_images` / `image_signing_keys`                                   | OKE image policy, OKE-specific              |
-| (no equivalent)                                       | `kubeproxy_mode`                                                             | `iptables`/`ipvs`/`nftables`, OKE-specific  |
+| (no equivalent)                                       | `kubeproxy_mode`                                                             | `iptables`/`ipvs`/`nftables`, OKE-specific; OKE currently ignores `nftables` and runs iptables  |
 | `putin_khuylo`                                        | none                                                                         | not ported                                  |
 | `create_cloudwatch_log_group`                         | `create_control_plane_log_group`                                             |                                             |
 | `enabled_log_types`                                   | `control_plane_enabled_log_categories`                                       | OKE's category set differs from EKS's `api`/`audit`/`authenticator`/`controllerManager`/`scheduler` - no audit or authenticator log type exists on OKE |
