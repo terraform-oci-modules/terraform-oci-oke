@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.0](https://github.com/terraform-oci-modules/terraform-oci-oke/compare/v0.4.1...v0.5.0) (2026-12-21)
+
+### Features
+
+* Allow nftables kube-proxy mode and move examples to Kubernetes v1.37.1 ([#10](https://github.com/terraform-oci-modules/terraform-oci-oke/issues/10)) ([558d580](https://github.com/terraform-oci-modules/terraform-oci-oke/commit/558d58096fc0fec6273063e0f9aa3b27e34a2b50))
+
 ## [0.4.1](https://github.com/terraform-oci-modules/terraform-oci-oke/compare/v0.4.0...v0.4.1) (2026-11-12)
 
 ### Bug Fixes
