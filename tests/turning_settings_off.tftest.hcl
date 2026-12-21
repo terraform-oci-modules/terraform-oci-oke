@@ -14,16 +14,21 @@ mock_provider "oci" {
   mock_data "oci_identity_availability_domains" {
     defaults = {
       availability_domains = [
-        { name = "AD-1" },
-        { name = "AD-2" },
-        { name = "AD-3" },
+        { name = "AD-1", id = "ocid1.availabilitydomain.mock.AD-1", compartment_id = "ocid1.tenancy.mock" },
+        { name = "AD-2", id = "ocid1.availabilitydomain.mock.AD-2", compartment_id = "ocid1.tenancy.mock" },
+        { name = "AD-3", id = "ocid1.availabilitydomain.mock.AD-3", compartment_id = "ocid1.tenancy.mock" },
       ]
     }
   }
 
   mock_data "oci_core_services" {
     defaults = {
-      services = [{ cidr_block = "all-iad-services-in-oracle-services-network" }]
+      services = [{
+        cidr_block  = "all-iad-services-in-oracle-services-network"
+        description = "All IAD Services In Oracle Services Network"
+        id          = "ocid1.service.oc1.iad.mock"
+        name        = "All IAD Services In Oracle Services Network"
+      }]
     }
   }
 
@@ -32,13 +37,17 @@ mock_provider "oci" {
       sources = [{
         image_id    = "ocid1.image.oc1..aaaaaaaaoke"
         source_name = "Oracle-Linux-8-OKE-1.30.1-100"
+        source_type = "IMAGE"
       }]
     }
   }
 
   mock_data "oci_containerengine_addon_options" {
     defaults = {
-      addon_options = [{ name = "CertManager" }]
+      addon_options = [
+        { name = "CertManager", addon_group = "", addon_schema_version = "", defined_tags = {}, description = "",
+        freeform_tags = {}, is_essential = false, state = "", system_tags = {}, time_created = "", versions = [] },
+      ]
     }
   }
 
