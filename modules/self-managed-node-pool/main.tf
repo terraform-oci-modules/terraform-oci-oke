@@ -9,6 +9,9 @@
 locals {
   is_flex = length(regexall("Flex", var.shape)) > 0
 
+  # Kubernetes minor version (33 for "v1.33.1"), null if it does not parse.
+  kubernetes_minor = try(tonumber(regex("^v?1\\.(\\d+)", lower(var.kubernetes_version))[0]), null)
+
   metadata = merge(
     {
       apiserver_host           = var.apiserver_private_host
@@ -73,6 +76,14 @@ resource "oci_core_instance_configuration" "this" {
       instance_details[0].launch_details[0].defined_tags,
       instance_details[0].launch_details[0].freeform_tags,
     ]
+
+    # kube-proxy nftables mode is GA from Kubernetes 1.33; older nodes cannot run it.
+    # Checks the resolved metadata so a per-pool node_metadata override wins.
+    # An unparseable version is let through (coalesce) rather than blocked.
+    precondition {
+      condition     = local.metadata["oke-kubeproxy-proxy-mode"] != "nftables" || coalesce(local.kubernetes_minor, 33) >= 33
+      error_message = "kubeproxy_mode = \"nftables\" needs Kubernetes v1.33 or later, but self-managed pool ${var.name} runs ${var.kubernetes_version}."
+    }
   }
 }
 

@@ -13,7 +13,7 @@ variables {
   name                 = "np"
   cluster_id           = "ocid1.cluster.oc1..aaaaaaaaunit"
   compartment_id       = "ocid1.compartment.oc1..aaaaaaaaunit"
-  kubernetes_version   = "v1.36.4"
+  kubernetes_version   = "v1.37.1"
   cni_type             = "flannel"
   cluster_type         = "enhanced"
   shape                = "BM.GPU.H100.8"
