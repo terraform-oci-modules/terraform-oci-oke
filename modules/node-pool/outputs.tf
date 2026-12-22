@@ -1,7 +1,8 @@
 locals {
+  # Leaves out the provider's deprecated node_image_* attributes: passing them on made every plan warn.
   node_pool = try(
-    oci_containerengine_node_pool.autoscaled[0],
-    oci_containerengine_node_pool.managed[0],
+    { for k, v in oci_containerengine_node_pool.autoscaled[0] : k => v if !contains(["node_image_id", "node_image_name"], k) },
+    { for k, v in oci_containerengine_node_pool.managed[0] : k => v if !contains(["node_image_id", "node_image_name"], k) },
     null,
   )
 }
@@ -17,6 +18,6 @@ output "name" {
 }
 
 output "node_pool" {
-  description = "All attributes of the node pool."
+  description = "All attributes of the node pool, except the provider's deprecated node_image_id and node_image_name."
   value       = local.node_pool
 }

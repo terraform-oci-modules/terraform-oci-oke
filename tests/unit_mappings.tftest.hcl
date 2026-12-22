@@ -193,6 +193,21 @@ run "managed_pool_accepts_per_pool_node_metadata" {
   }
 }
 
+run "node_pools_output_leaves_out_deprecated_image_attributes" {
+  command = apply
+
+  variables {
+    node_pools = {
+      app = { shape = "VM.Standard.E4.Flex" }
+    }
+  }
+
+  assert {
+    condition     = length(setintersection(keys(output.node_pools["app"]), ["node_image_id", "node_image_name"])) == 0
+    error_message = "the node_pools output must leave out the provider's deprecated node_image_* attributes"
+  }
+}
+
 # --- Typed rule / OIDC inputs ----------------------------------------------
 
 run "typed_worker_ingress_rule_maps_to_resource" {
