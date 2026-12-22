@@ -137,8 +137,9 @@ spec:
       targetPort: 8080
 ```
 
-Placed in `service_lb_subnet_id` by default. Gets a public IP even if that subnet is
-private, unless you also mark it internal (below).
+Placed in `service_lb_subnet_id` by default. OCI requires a public subnet for a public
+load balancer, so if that subnet is private, either mark the Service internal or point
+it at a public subnet with the subnet annotation (both below).
 
 ### Network Load Balancer (public)
 
