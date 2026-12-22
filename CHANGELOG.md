@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.1](https://github.com/terraform-oci-modules/terraform-oci-oke/compare/v0.5.0...v0.5.1) (2026-12-22)
+
+### Bug Fixes
+
+* Leave the deprecated node_image_* attributes out of the node_pools output ([#13](https://github.com/terraform-oci-modules/terraform-oci-oke/issues/13)) ([ac5f57e](https://github.com/terraform-oci-modules/terraform-oci-oke/commit/ac5f57ed189c7e69de1b2fcf4e7e6429c9121b00))
+
 ## [0.5.0](https://github.com/terraform-oci-modules/terraform-oci-oke/compare/v0.4.1...v0.5.0) (2026-12-21)
 
 ### Features
