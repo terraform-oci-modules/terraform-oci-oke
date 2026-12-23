@@ -70,6 +70,14 @@ fire-and-forget background operation from Terraform's point of view.
 (`oci_containerengine_node_pool.autoscaled` in `modules/node-pool/main.tf`), so
 everything above applies to them too.
 
+### A pinned `image_id` must change together with the version
+
+OKE worker images are built for one Kubernetes version. If a pool sets `image_id`
+itself, bump it in the same apply as `kubernetes_version`: changing only the version
+fails with `409-Conflict, Cannot update Kubernetes version which has already been set by
+OKE worker node image` (the pool and its nodes are left as they were). Pools without
+`image_id` are not affected, because the module picks the image for the new version.
+
 ### Provider 9.12.0 to 9.15.x do not cycle nodes
 
 `oracle/oci` 9.12.0 (2026-11-04) changed the node pool resource to send
@@ -82,6 +90,21 @@ so a lock file pinned to 9.12.0, 9.12.1, 9.13.0, 9.14.0 or 9.15.0 is affected: r
 `terraform init -upgrade` (or pin `>= 9.16.0` in your root module) before an upgrade
 that relies on cycling. Only managed node pools are affected; virtual node pools use a
 different resource.
+
+### Provider 10.1.0 sends less on each update, cycling still works
+
+`oracle/oci` 10.1.0 (2026-12-22) sends `node_shape_config` and `node_source_details` only
+when they change. Verified live on 2026-12-22 with an enhanced cluster and a
+`VM.Standard.E5.Flex` pool (1 OCPU, 12 GB, 60 GB boot volume, `BOOT_VOLUME_REPLACE`).
+Each successful step was followed by a plan with no changes:
+
+| Change | Result |
+| --- | --- |
+| `size` 1 to 2 | existing node untouched; new node has the same shape, image and boot volume size |
+| `kubernetes_version` and image, cycling on | both nodes got a new boot volume in 12 minutes (same instances), OCPUs and memory kept |
+| image only, cycling on | both nodes got a new boot volume in 14 minutes (same instances), OCPUs and memory kept |
+| `node_cycling.enabled = false` | the API reports cycling off |
+| image only, cycling off | pool updated, both nodes keep their boot volume and image |
 
 ### Turning cycling off again
 
