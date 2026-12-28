@@ -18,9 +18,11 @@ locals {
     var.enable_ipv6 ? ["IPv4", "IPv6"] : ["IPv4"]
   )
 
-  # Canonical cluster reference (null when create = false).
-  cluster    = try(oci_containerengine_cluster.this[0], null)
-  cluster_id = try(local.cluster.id, null)
+  # Canonical cluster reference for outputs (null when create = false).
+  cluster = try(oci_containerengine_cluster.this[0], null)
+  # Not through local.cluster: its try() makes the whole object unknown when one
+  # attribute is (a new NSG, for example), and an unknown ID replaces every node pool.
+  cluster_id = one(oci_containerengine_cluster.this[*].id)
 
   # Merged control-plane NSG list: user-supplied + the cluster NSG created here.
   control_plane_nsg_ids = compact(concat(
@@ -37,7 +39,7 @@ locals {
   kubeconfig_private  = try(yamldecode(data.oci_containerengine_cluster_kube_config.private[0].content), tomap({}))
   kubeconfig_clusters = try(local.kubeconfig_private["clusters"], [])
   apiserver_private_host = try(
-    split(":", local.cluster.endpoints[0].private_endpoint)[0],
+    split(":", oci_containerengine_cluster.this[0].endpoints[0].private_endpoint)[0],
     split(":", replace(local.kubeconfig_clusters[0].cluster.server, "https://", ""))[0],
     null,
   )
