@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.2](https://github.com/terraform-oci-modules/terraform-oci-oke/compare/v0.5.1...v0.5.2) (2026-12-28)
+
+### Bug Fixes
+
+* Keep node pools when a control plane NSG is added ([#16](https://github.com/terraform-oci-modules/terraform-oci-oke/issues/16)) ([6b6de42](https://github.com/terraform-oci-modules/terraform-oci-oke/commit/6b6de42fbbbd3923f85e8d4f35084500a9801fc2))
+
 ## [0.5.1](https://github.com/terraform-oci-modules/terraform-oci-oke/compare/v0.5.0...v0.5.1) (2026-12-22)
 
 ### Bug Fixes
