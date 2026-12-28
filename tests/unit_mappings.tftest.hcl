@@ -405,3 +405,34 @@ run "kubeproxy_mode_rejects_unknown_value" {
 
   expect_failures = [var.kubeproxy_mode]
 }
+
+# --- Node pools survive an NSG created in the same apply -----------------------
+
+run "cluster_with_node_pool" {
+  command = apply # the next run plans a change to it
+
+  variables {
+    node_pools = {
+      np = { shape = "VM.Standard.E4.Flex", ocpus = 1, memory = 8, size = 1, image_id = "ocid1.image.oc1..aaaaaaaaunit" }
+    }
+  }
+}
+
+# The new NSG's ID is unknown during the plan. The cluster ID must stay known:
+# otherwise every node pool is replaced.
+# The assertion cannot be evaluated, and fails, when the ID is unknown.
+run "new_control_plane_nsg_keeps_node_pools" {
+  command = plan
+
+  variables {
+    create_control_plane_nsg = true
+    node_pools = {
+      np = { shape = "VM.Standard.E4.Flex", ocpus = 1, memory = 8, size = 1, image_id = "ocid1.image.oc1..aaaaaaaaunit" }
+    }
+  }
+
+  assert {
+    condition     = output.cluster_id != ""
+    error_message = "The cluster ID must stay known when a control plane NSG is added."
+  }
+}
