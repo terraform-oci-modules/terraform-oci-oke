@@ -18,10 +18,11 @@ locals {
     var.enable_ipv6 ? ["IPv4", "IPv6"] : ["IPv4"]
   )
 
-  # Canonical cluster reference for outputs (null when create = false).
+  # Whole cluster object, only for cluster_all_attributes (null when create = false).
   cluster = try(oci_containerengine_cluster.this[0], null)
-  # Not through local.cluster: its try() makes the whole object unknown when one
-  # attribute is (a new NSG, for example), and an unknown ID replaces every node pool.
+  # Not through local.cluster (same in outputs.tf): its try() makes the
+  # whole object unknown when one attribute is (a new NSG, for example), and an
+  # unknown ID replaces every node pool.
   cluster_id = one(oci_containerengine_cluster.this[*].id)
 
   # Merged control-plane NSG list: user-supplied + the cluster NSG created here.
