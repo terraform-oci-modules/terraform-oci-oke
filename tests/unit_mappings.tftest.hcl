@@ -49,6 +49,18 @@ mock_provider "oci" {
     }
   }
 
+  mock_resource "oci_containerengine_cluster" {
+    defaults = {
+      endpoints = [{
+        ipv6endpoint          = ""
+        kubernetes            = ""
+        private_endpoint      = "10.0.0.10:6443"
+        public_endpoint       = ""
+        vcn_hostname_endpoint = ""
+      }]
+    }
+  }
+
   mock_data "oci_containerengine_cluster_kube_config" {
     defaults = {
       content = ""
@@ -420,7 +432,7 @@ run "cluster_with_node_pool" {
 
 # The new NSG's ID is unknown during the plan. The cluster ID must stay known:
 # otherwise every node pool is replaced.
-# The assertion cannot be evaluated, and fails, when the ID is unknown.
+# An assertion cannot be evaluated, and fails, when its value is unknown.
 run "new_control_plane_nsg_keeps_node_pools" {
   command = plan
 
@@ -434,5 +446,27 @@ run "new_control_plane_nsg_keeps_node_pools" {
   assert {
     condition     = output.cluster_id != ""
     error_message = "The cluster ID must stay known when a control plane NSG is added."
+  }
+
+  assert {
+    condition     = output.apiserver_private_host == "10.0.0.10"
+    error_message = "The private API host must stay known when a control plane NSG is added."
+  }
+
+  assert {
+    condition     = output.cluster_endpoints.private_endpoint == "10.0.0.10:6443"
+    error_message = "cluster_endpoints must stay known when a control plane NSG is added."
+  }
+
+  assert {
+    condition = alltrue([
+      output.cluster_name != "",
+      output.cluster_kubernetes_version == "v1.30.1",
+      output.cluster_state != "",
+      output.cluster_service_cidr != "",
+      length(output.cluster_ip_families) > 0,
+      output.cluster_oidc_discovery_endpoint != "",
+    ])
+    error_message = "The cluster outputs must stay known when a control plane NSG is added."
   }
 }

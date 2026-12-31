@@ -9,22 +9,22 @@ output "cluster_id" {
 
 output "cluster_name" {
   description = "Name of the OKE cluster. Maps to EKS cluster_name."
-  value       = try(local.cluster.name, null)
+  value       = try(oci_containerengine_cluster.this[0].name, null)
 }
 
 output "cluster_kubernetes_version" {
   description = "Kubernetes version of the cluster. Maps to EKS cluster_version."
-  value       = try(local.cluster.kubernetes_version, null)
+  value       = try(oci_containerengine_cluster.this[0].kubernetes_version, null)
 }
 
 output "cluster_endpoints" {
   description = "Public/private endpoints of the cluster. Maps to EKS cluster_endpoint."
-  value       = try(local.cluster.endpoints[0], null)
+  value       = try(oci_containerengine_cluster.this[0].endpoints[0], null)
 }
 
 output "cluster_state" {
   description = "Lifecycle state of the cluster. Maps to EKS cluster_status."
-  value       = try(local.cluster.state, null)
+  value       = try(oci_containerengine_cluster.this[0].state, null)
 }
 
 output "cluster_all_attributes" {
@@ -34,7 +34,7 @@ output "cluster_all_attributes" {
 
 output "cluster_service_cidr" {
   description = "Resolved Kubernetes service CIDR block. Maps to EKS cluster_service_cidr."
-  value       = try(local.cluster.options[0].kubernetes_network_config[0].services_cidr, null)
+  value       = try(oci_containerengine_cluster.this[0].options[0].kubernetes_network_config[0].services_cidr, null)
 }
 
 output "cluster_ip_families" {
@@ -44,7 +44,7 @@ output "cluster_ip_families" {
     ip_families is a list, so this output stays plural and list-typed to match
     the OCI API rather than force a misleading singular name.
   EOT
-  value       = try(local.cluster.options[0].ip_families, null)
+  value       = try(oci_containerengine_cluster.this[0].options[0].ip_families, null)
 }
 
 ################################################################################
@@ -53,7 +53,7 @@ output "cluster_ip_families" {
 
 output "cluster_oidc_discovery_endpoint" {
   description = "OIDC discovery endpoint (workload identity). Maps to EKS oidc_provider."
-  value       = try(local.cluster.open_id_connect_discovery_endpoint, null)
+  value       = try(oci_containerengine_cluster.this[0].open_id_connect_discovery_endpoint, null)
 }
 
 ################################################################################
