@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.5.3](https://github.com/terraform-oci-modules/terraform-oci-oke/compare/v0.5.2...v0.5.3) (2026-12-31)
+
+### Bug Fixes
+
+* Keep cluster outputs known when a control plane NSG is added ([#17](https://github.com/terraform-oci-modules/terraform-oci-oke/issues/17)) ([98de4de](https://github.com/terraform-oci-modules/terraform-oci-oke/commit/98de4de32067cc010e03cd63dd26441d79e34da3))
+
 ## [0.5.2](https://github.com/terraform-oci-modules/terraform-oci-oke/compare/v0.5.1...v0.5.2) (2026-12-28)
 
 ### Bug Fixes
